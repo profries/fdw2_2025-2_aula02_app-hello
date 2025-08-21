@@ -1,12 +1,22 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MeuComponente } from "./meu-componente/meu-componente";
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
+  imports: [FormsModule, MeuComponente]
 })
 export class App {
-  protected readonly title = signal('my-app');
+  title = '';
+
+  trataClick() {
+    if(this.title.length <= 0){
+      this.title = 'World';
+    }
+    else {
+      this.title = '';      
+    }
+  }
+
 }
